@@ -1,0 +1,45 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Testing & Coverage
+.coverage
+htmlcov/
+coverage.xml
+.pytest_cache/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+.venv
+venv/
+env/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.claude
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs & Jupyter
+*.log
+.ipynb_checkpoints/
+jupyter_execute/
+
+# Serialized model artifacts
+*.pkl
+*.joblib
+
+# Documentation
+site/
+docs/_build/

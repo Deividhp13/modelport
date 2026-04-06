@@ -1,0 +1,67 @@
+[project]
+name = "modelport"
+version = "0.1.0"
+description = "Turn any ML model into an MCP tool"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "David Herrero", email = "davidherrero96@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.23",
+    "loguru>=0.7.2",
+    "mcp>=1.9",
+    "pydantic>=2.10",
+]
+
+[project.optional-dependencies]
+sklearn = ["scikit-learn>=1.4", "pandas>=2", "numpy>=1.26"]
+xgboost = ["xgboost>=2.0", "pandas>=2", "numpy>=1.26"]
+lightgbm = ["lightgbm>=4.0", "pandas>=2", "numpy>=1.26"]
+all = ["modelport[sklearn,xgboost,lightgbm]"]
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.8",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "lightgbm>=4.0",
+    "pandas>=2",
+    "numpy>=1.26",
+]
+
+[tool.mypy]
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+module = ["pandas", "jsonschema", "sklearn", "sklearn.*", "xgboost", "lightgbm"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["src/modelport"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
